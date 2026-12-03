@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { projects } from "@/content/projects";
 import { services } from "@/content/services";
@@ -20,15 +20,10 @@ describe("Home page", () => {
     }
   });
 
-  it("labels featured work honestly and opens live sites in a new tab", () => {
+  it("hides Featured work while there are no projects to show", () => {
     render(<Home />);
-    const featured = projects.filter((p) => p.featured);
-    expect(featured.length).toBeGreaterThan(0);
-    const section = screen.getByRole("heading", { name: "Built from scratch, live and in use" }).closest("section")!;
-    expect(within(section).getByText("Our own product")).toBeInTheDocument();
-    const live = within(section).getByRole("link", { name: /Visit the live site/ });
-    expect(live).toHaveAttribute("target", "_blank");
-    expect(live).toHaveAttribute("rel", expect.stringContaining("noopener"));
+    expect(projects.filter((p) => p.featured)).toHaveLength(0);
+    expect(screen.queryByText("Featured work")).not.toBeInTheDocument();
   });
 
   it("has no testimonials section while there are no real testimonials", () => {

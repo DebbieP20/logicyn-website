@@ -1,12 +1,9 @@
 import { ArrowRightIcon } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button-link";
-import { BrowserFrame, PhoneFrame } from "@/components/work/screens";
-import { projects } from "@/content/projects";
+import { HeroIllustration } from "@/components/home/hero-illustration";
 import { site } from "@/lib/site";
 
 export function Hero() {
-  const showcase = projects.find((p) => p.featured)!;
-
   return (
     <section className="overflow-hidden bg-linear-to-b from-ivory to-white">
       <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 pt-14 pb-20 sm:px-6 sm:pt-20 lg:grid-cols-[1fr_1.1fr] lg:pb-24">
@@ -35,28 +32,7 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Real work, not a stock picture: the featured project on a laptop and a phone. */}
-        <figure className="mx-auto w-full max-w-xl lg:max-w-none">
-          <div className="relative pr-10 pb-10 sm:pr-14">
-          <BrowserFrame
-            image={showcase.cover.image}
-            alt={showcase.cover.alt}
-            sizes="(min-width: 1024px) 520px, 90vw"
-            priority
-          />
-          {showcase.phone && (
-            <PhoneFrame
-              image={showcase.phone.image}
-              alt={showcase.phone.alt}
-              sizes="140px"
-              className="absolute right-0 bottom-0 w-28 sm:w-36"
-            />
-          )}
-          </div>
-          <figcaption className="mt-4 text-sm text-muted">
-            {showcase.name}, a scheduling app we designed and built.
-          </figcaption>
-        </figure>
+        <HeroIllustration />
       </div>
     </section>
   );

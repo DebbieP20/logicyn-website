@@ -23,7 +23,7 @@ They are future ideas (section 7).
 
 | # | Decision | Why |
 |---|---|---|
-| 1 | **Next.js 16 + TypeScript + Tailwind CSS 4**, icons from Lucide, Zod for form checks. | As in the design document, and the same tools as TeamVory, so both projects are maintained the same way. |
+| 1 | **Next.js 16 + TypeScript + Tailwind CSS 4**, icons from Lucide, Zod for form checks. | As in the design document: current, well-supported tools that host easily on Vercel. |
 | 2 | **No database at first.** Services, projects and company details live in code (`src/content/`). Inquiries are emailed, not stored. | Nothing to host or back up. A database can be added later if inquiries need tracking (the model is in section 5). |
 | 3 | **Each service has its own page** (`/services/website-redesign`, …), plus an overview at `/services`. | *Changed from the document* (one services page). Separate pages rank better in search and can be linked from emails to specific businesses. |
 | 4 | **The inquiry form posts to a server action**, not to `/api/contact`. | *Changed from the document.* Same checks on the server, less code, and the form still works before the page's JavaScript has loaded. |
@@ -31,7 +31,7 @@ They are future ideas (section 7).
 | 6 | **Analytics: Vercel Web Analytics.** | No cookies and no personal data, so no cookie banner is needed. Counts visitors, pages, sources, button clicks and inquiries sent. |
 | 7 | **Spam protection: a hidden "honeypot" field, a minimum time to fill the form, and a limit per visitor.** | Invisible to real people. A visible challenge (Cloudflare Turnstile) can be added if spam gets through. |
 | 8 | **Honest content only.** Testimonials appear only once real ones exist. Concept projects are labeled "Concept" and never shown as client work. No claims about rankings, years of experience or results. | From the document, and it protects the business. |
-| 9 | **Email:** a Gmail account with an app password at first (as TeamVory's trial), Resend from the business domain at launch. | Free to start; the switch is one setting. |
+| 9 | **Email:** a Gmail account with an app password at first, Resend from the business domain at launch. | Free to start; the switch is one setting. |
 
 ## 3. Pages
 
@@ -53,8 +53,8 @@ Navigation: Home, Services, Our Work, About, Contact, and a **Start a Project** 
 **Starting services:** Custom Website Development, Website Redesign, E-commerce Development,
 Custom Web Applications, Business Automation and Integrations, Website Maintenance and Support.
 
-**First portfolio project:** TeamVory (employee scheduling web app, built from scratch and
-live). Shown as LOGICYN's own product, not as client work.
+**Portfolio:** starts empty; the home page hides "Featured work" until there is a project
+to show. Other products the owner has built are deliberately **not** shown on this site.
 
 ## 4. Brand
 
@@ -106,7 +106,7 @@ Each milestone is one branch and one pull request.
 | M1 | Layout | Header with mobile menu, footer, page header and section components, 404 page. |
 | M2 | Home page | All home sections (decision 8 for testimonials). |
 | M3 | Services | Overview and six service pages, content in `src/content/services.ts`. |
-| M4 | Our work | Portfolio list and project pages, TeamVory first, with screenshots. |
+| M4 | Our work | Portfolio list and project pages, with screenshots (concept projects labeled). |
 | M5 | About, contact and inquiry form | Form, email, spam protection, success and error states. |
 | M6 | Legal, SEO and analytics | Privacy, terms, sitemap, robots, Open Graph, structured data, Vercel Analytics. |
 | M7 | Review and launch | Full audit (accessibility, speed, phone), deploy, launch checklist. |
@@ -119,10 +119,10 @@ dashboards, maintenance subscriptions.
 
 | Item | Status |
 |---|---|
-| Business email address | Needed for M5 (a new Gmail account, like TeamVory, works to start). |
+| Business email address | Needed for M5 (a new Gmail account works to start). |
 | Domain (e.g. `logicyn.com`) | Can wait; the site works on a free Vercel address first. |
 | Hosting plan at launch | Vercel's free plan is for non-commercial use. A business site needs Vercel Pro (about $20 a month) or another host with a free commercial plan (for example Netlify). Decide before launch. |
 | Final service descriptions | Drafted in M3 for you to edit. |
-| Portfolio projects | TeamVory first; more as they are built (concepts labeled as such). |
+| Portfolio projects | None yet. Add projects as they are built (concepts labeled as such). |
 | Contact details shown: phone, social links, service area | Send them when ready. |
-| Legal name for Privacy and Terms | No registered business yet; same approach as TeamVory. |
+| Legal name for Privacy and Terms | No registered business yet; add it before launch. |

@@ -19,7 +19,6 @@ test("home page sections appear in order", async ({ page }) => {
   const headings = await page.getByRole("heading", { level: 2 }).allTextContents();
   const order = [
     "Digital solutions for every stage of your business",
-    "Built from scratch, live and in use",
     "A partner who cares about your results, not just the code",
     "From first conversation to launch in five clear steps",
     "Let's build something that moves your business forward.",
