@@ -5,17 +5,34 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { LanguageSwitch } from "@/components/layout/language-switch";
 import { ButtonLink } from "@/components/ui/button-link";
+import type { Locale } from "@/i18n/config";
+import { localizePath, parsePath } from "@/i18n/routes";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
+type NavItem = { path: string; href: string; label: string };
+type HeaderText = { main: string; openMenu: string; closeMenu: string; homeLink: string; language: string };
+
 /** "/services/website-redesign" counts as being in "/services". */
-function isActive(pathname: string, href: string) {
-  return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+function isActive(canonicalPath: string, path: string) {
+  return path === "/" ? canonicalPath === "/" : canonicalPath === path || canonicalPath.startsWith(`${path}/`);
 }
 
-export function SiteHeader() {
+export function SiteHeader({
+  locale,
+  nav,
+  cta,
+  text,
+}: {
+  locale: Locale;
+  nav: NavItem[];
+  cta: { href: string; label: string };
+  text: HeaderText;
+}) {
   const pathname = usePathname();
+  const { canonicalPath } = parsePath(pathname);
   const [open, setOpen] = useState(false);
   // Close the phone menu when the page changes (adjusting state during render).
   const [lastPath, setLastPath] = useState(pathname);
@@ -34,8 +51,8 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-charcoal/10 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 sm:h-18 sm:px-6">
-        <Link href="/" className="shrink-0" aria-label={`${site.shortName} home`}>
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:h-18 sm:px-6 lg:gap-6">
+        <Link href={localizePath(locale, "/")} className="shrink-0" aria-label={text.homeLink}>
           <Image
             src="/brand/logicyn-logo-wordmark.png"
             alt={site.name}
@@ -46,24 +63,26 @@ export function SiteHeader() {
           />
         </Link>
 
-        <nav aria-label="Main" className="ml-auto hidden items-center gap-1 lg:flex">
-          {site.nav.map((item) => (
-            <NavLink key={item.href} href={item.href} active={isActive(pathname, item.href)}>
+        <nav aria-label={text.main} className="ml-auto hidden items-center gap-1 lg:flex">
+          {nav.map((item) => (
+            <NavLink key={item.path} href={item.href} active={isActive(canonicalPath, item.path)}>
               {item.label}
             </NavLink>
           ))}
         </nav>
         {/* Wrapped: the button's own inline-flex would override "hidden". */}
-        <div className="hidden lg:block">
-          <ButtonLink href={site.cta.href}>{site.cta.label}</ButtonLink>
+        <div className="hidden items-center gap-3 lg:flex">
+          <LanguageSwitch locale={locale} label={text.language} />
+          <ButtonLink href={cta.href}>{cta.label}</ButtonLink>
         </div>
 
+        <LanguageSwitch locale={locale} label={text.language} className="ml-auto lg:hidden" />
         <button
           type="button"
-          className="-mr-2 ml-auto grid size-11 place-items-center rounded-lg text-charcoal hover:bg-ivory lg:hidden"
+          className="-mr-2 grid size-11 place-items-center rounded-lg text-charcoal hover:bg-ivory lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
-          aria-label={open ? "Close menu" : "Open menu"}
+          aria-label={open ? text.closeMenu : text.openMenu}
           onClick={() => setOpen((o) => !o)}
         >
           {open ? <XIcon className="size-6" aria-hidden /> : <MenuIcon className="size-6" aria-hidden />}
@@ -71,13 +90,13 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <nav id="mobile-menu" aria-label="Main" className="border-t border-charcoal/10 bg-white px-4 pb-5 lg:hidden">
+        <nav id="mobile-menu" aria-label={text.main} className="border-t border-charcoal/10 bg-white px-4 pb-5 lg:hidden">
           <ul className="flex flex-col py-2">
-            {site.nav.map((item) => (
-              <li key={item.href}>
+            {nav.map((item) => (
+              <li key={item.path}>
                 <NavLink
                   href={item.href}
-                  active={isActive(pathname, item.href)}
+                  active={isActive(canonicalPath, item.path)}
                   className="block py-3 text-base"
                   onClick={() => setOpen(false)}
                 >
@@ -86,8 +105,8 @@ export function SiteHeader() {
               </li>
             ))}
           </ul>
-          <ButtonLink href={site.cta.href} size="lg" className="w-full" onClick={() => setOpen(false)}>
-            {site.cta.label}
+          <ButtonLink href={cta.href} size="lg" className="w-full" onClick={() => setOpen(false)}>
+            {cta.label}
           </ButtonLink>
         </nav>
       )}
@@ -114,7 +133,7 @@ function NavLink({
       onClick={onClick}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "rounded-md px-3 py-2 text-sm font-semibold text-charcoal/75 transition-colors hover:bg-ivory hover:text-forest",
+        "rounded-md px-3 py-2 text-sm font-semibold whitespace-nowrap text-charcoal/75 transition-colors hover:bg-ivory hover:text-forest",
         active && "bg-ivory text-forest",
         className,
       )}

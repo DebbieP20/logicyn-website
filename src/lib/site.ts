@@ -1,33 +1,27 @@
 // Everything about the business that may change without touching page code.
+// Text shown on the site is in src/i18n/dictionaries/ (English and Spanish).
 
 export const site = {
   name: "LOGICYN Digital Solutions",
   shortName: "LOGICYN",
-  tagline: "Digital Solutions. Moving Business Forward.",
-  description:
-    "Custom websites and digital solutions that help businesses build their online presence, work smarter, and grow.",
   // The live address. Until a domain is bought this is the Vercel address.
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 
+  /** Main menu: canonical (English) paths and the dictionary key for each label. */
   nav: [
-    { href: "/", label: "Home" },
-    { href: "/services", label: "Services" },
-    { href: "/our-work", label: "Our Work" },
-    { href: "/about", label: "About" },
-    { href: "/contact", label: "Contact" },
-  ],
-  cta: { href: "/contact", label: "Start a Project" },
-
-  legal: [
-    { href: "/privacy", label: "Privacy Policy" },
-    { href: "/terms", label: "Terms" },
-  ],
+    { path: "/", key: "home" },
+    { path: "/services", key: "services" },
+    { path: "/our-work", key: "work" },
+    { path: "/about", key: "about" },
+    { path: "/contact", key: "contact" },
+  ] as const,
+  ctaPath: "/contact",
 
   // Public contact details (technical plan, section 8). Anything left empty is simply not shown.
   contact: {
     email: null as string | null,
     phone: null as string | null,
-    serviceArea: "Serving businesses across the United States" as string | null,
+    showServiceArea: true,
     social: [] as { label: string; href: string }[],
   },
 } as const;
