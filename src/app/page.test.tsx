@@ -16,7 +16,7 @@ describe("Home page", () => {
   it("links to every service page", () => {
     render(<Home />);
     for (const s of services) {
-      expect(screen.getByRole("link", { name: new RegExp(s.title) })).toHaveAttribute("href", `/services/${s.slug}`);
+      expect(screen.getByRole("link", { name: new RegExp(s.shortTitle) })).toHaveAttribute("href", `/services/${s.slug}`);
     }
   });
 

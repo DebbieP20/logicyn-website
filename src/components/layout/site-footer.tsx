@@ -41,7 +41,7 @@ export async function SiteFooter() {
           {services.map((s) => (
             <li key={s.slug}>
               <Link href={`/services/${s.slug}`} className={linkClass}>
-                {s.title}
+                {s.shortTitle}
               </Link>
             </li>
           ))}

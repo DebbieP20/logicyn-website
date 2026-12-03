@@ -15,7 +15,7 @@ export default function Home() {
       <WhyLogicyn />
       <HowWeWork />
       <Testimonials />
-      <CtaBand title="Let's build something that moves your business forward." />
+      <CtaBand />
     </>
   );
 }

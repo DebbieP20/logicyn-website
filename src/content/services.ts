@@ -3,8 +3,11 @@ import { Code2Icon, LifeBuoyIcon, RefreshCwIcon, ShoppingBagIcon, WorkflowIcon, 
 
 export type Service = {
   slug: string;
+  /** Full name, for the service's own page and search engines. */
   title: string;
-  /** One sentence for cards and the footer. */
+  /** Short name for cards, menus and the footer. */
+  shortTitle: string;
+  /** A few words for the home page cards. */
   summary: string;
   icon: LucideIcon;
 };
@@ -14,37 +17,43 @@ export const services: Service[] = [
   {
     slug: "custom-websites",
     title: "Custom Website Development",
-    summary: "A website designed around your business, built to be fast, clear and easy to find.",
+    shortTitle: "Custom Websites",
+    summary: "A website made for your business.",
     icon: LayoutTemplateIcon,
   },
   {
     slug: "website-redesign",
     title: "Website Redesign",
-    summary: "Turn an outdated or hard-to-use site into one that works on every phone and brings in customers.",
+    shortTitle: "Website Redesign",
+    summary: "Give an outdated site a fresh start.",
     icon: RefreshCwIcon,
   },
   {
     slug: "e-commerce",
     title: "E-commerce Development",
-    summary: "An online store that makes it simple for customers to browse, order and pay.",
+    shortTitle: "Online Stores",
+    summary: "Sell your products online, simply.",
     icon: ShoppingBagIcon,
   },
   {
     slug: "web-applications",
     title: "Custom Web Applications",
-    summary: "Tools built for the way you work, like scheduling, booking or customer portals.",
+    shortTitle: "Web Applications",
+    summary: "Tools built for the way you work.",
     icon: Code2Icon,
   },
   {
     slug: "automation-integrations",
     title: "Business Automation and Integrations",
-    summary: "Connect the tools you already use and let repetitive tasks run on their own.",
+    shortTitle: "Automation",
+    summary: "Connect your tools and save time.",
     icon: WorkflowIcon,
   },
   {
     slug: "maintenance-support",
     title: "Website Maintenance and Support",
-    summary: "Updates, backups, fixes and small changes, so your site keeps working while you run your business.",
+    shortTitle: "Maintenance & Support",
+    summary: "Updates, fixes and help when you need it.",
     icon: LifeBuoyIcon,
   },
 ];

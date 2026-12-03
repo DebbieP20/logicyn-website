@@ -15,12 +15,8 @@ export function Hero() {
           <h1 className="mt-6 text-4xl leading-[1.1] sm:text-5xl">
             Your business deserves more than just a website.
           </h1>
-          <p className="mt-4 text-xl font-semibold text-forest sm:text-2xl">
+          <p className="mt-5 text-xl font-semibold text-forest sm:text-2xl">
             It deserves a digital solution built around you.
-          </p>
-          <p className="mt-6 max-w-xl text-lg text-muted">
-            We design and develop custom websites and digital solutions that help businesses build their online presence,
-            work smarter, and grow.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <ButtonLink href={site.cta.href} size="lg">

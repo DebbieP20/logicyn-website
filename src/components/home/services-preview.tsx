@@ -9,11 +9,10 @@ export function ServicesPreview() {
     <Section
       id="services"
       eyebrow="What we do"
-      title="Digital solutions for every stage of your business"
-      intro="Whether you need your first website, a fresh redesign or a tool that saves your team hours, we build it around how you work."
+      title="How we can help"
     >
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {services.map(({ slug, title, summary, icon: Icon }) => (
+        {services.map(({ slug, shortTitle, summary, icon: Icon }) => (
           <li key={slug}>
             <Link
               href={`/services/${slug}`}
@@ -22,7 +21,7 @@ export function ServicesPreview() {
               <span className="grid size-12 place-items-center rounded-xl bg-sage-light text-forest">
                 <Icon className="size-6" aria-hidden />
               </span>
-              <h3 className="mt-5 text-lg">{title}</h3>
+              <h3 className="mt-5 text-lg">{shortTitle}</h3>
               <p className="mt-2 flex-1 text-muted">{summary}</p>
               <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-forest">
                 Learn more <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />

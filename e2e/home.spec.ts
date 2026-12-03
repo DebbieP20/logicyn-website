@@ -18,10 +18,10 @@ test("home page sections appear in order", async ({ page }) => {
   await page.goto("/");
   const headings = await page.getByRole("heading", { level: 2 }).allTextContents();
   const order = [
-    "Digital solutions for every stage of your business",
-    "A partner who cares about your results, not just the code",
-    "From first conversation to launch in five clear steps",
-    "Let's build something that moves your business forward.",
+    "How we can help",
+    "Why work with us",
+    "Four simple steps",
+    "Ready to get started?",
   ];
   expect(headings.filter((h) => order.includes(h))).toEqual(order);
 });
