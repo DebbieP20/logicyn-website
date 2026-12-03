@@ -1,12 +1,20 @@
+import { FeaturedWork } from "@/components/home/featured-work";
+import { Hero } from "@/components/home/hero";
+import { HowWeWork } from "@/components/home/how-we-work";
+import { ServicesPreview } from "@/components/home/services-preview";
+import { Testimonials } from "@/components/home/testimonials";
+import { WhyLogicyn } from "@/components/home/why-logicyn";
 import { CtaBand } from "@/components/sections/cta-band";
-import { PageHeader } from "@/components/sections/page-header";
-import { site } from "@/lib/site";
 
-// Placeholder until the real home page (milestone M2).
 export default function Home() {
   return (
     <>
-      <PageHeader eyebrow={site.tagline} title="Your business deserves more than just a website." intro={site.description} />
+      <Hero />
+      <ServicesPreview />
+      <FeaturedWork />
+      <WhyLogicyn />
+      <HowWeWork />
+      <Testimonials />
       <CtaBand />
     </>
   );

@@ -4,8 +4,8 @@ import { site } from "@/lib/site";
 
 /** Closing call to action used at the bottom of most pages. */
 export function CtaBand({
-  title = "Ready to move your business forward?",
-  text = "Tell us what you need. We'll reply with ideas, a plan and a clear quote, with no obligation.",
+  title = "Ready to get started?",
+  text = "Free consultation. No obligation.",
 }: {
   title?: string;
   text?: string;
