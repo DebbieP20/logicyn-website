@@ -105,7 +105,7 @@ Each milestone is one branch and one pull request.
 | M0 | Setup | Project, brand colors and font, logo files, tests, CI, Dependabot, security headers, this plan. |
 | M1 | Layout | Header with mobile menu, footer, page header and section components, 404 page. |
 | M2 | Home page | All home sections (decision 8 for testimonials). |
-| M3 | Services | Overview and six service pages, content in `src/content/services.ts`. |
+| M3 | Services | Overview and six service pages, content in `src/content/services.ts`. Unknown addresses get a real 404 (`src/proxy.ts`). |
 | M4 | Our work | Portfolio list and project pages, with screenshots (concept projects labeled). |
 | M5 | About, contact and inquiry form | Form, email, spam protection, success and error states. |
 | M6 | Legal, SEO and analytics | Privacy, terms, sitemap, robots, Open Graph, structured data, Vercel Analytics. |

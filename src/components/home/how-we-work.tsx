@@ -7,9 +7,9 @@ const steps = [
   { title: "Launch", text: "Go live, with support after." },
 ];
 
-export function HowWeWork() {
+export function HowWeWork({ compact = false }: { compact?: boolean }) {
   return (
-    <Section id="process" eyebrow="How it works" title="Four simple steps">
+    <Section id="process" compact={compact} eyebrow="How it works" title="Four simple steps">
       <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
         {steps.map((step, i) => (
           <li key={step.title} className="relative rounded-2xl border border-charcoal/10 bg-white p-6 lg:border-0 lg:p-0">
