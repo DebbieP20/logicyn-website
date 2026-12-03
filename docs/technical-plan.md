@@ -1,0 +1,128 @@
+# LOGICYN Digital Solutions: technical plan
+
+The website for LOGICYN Digital Solutions, a web development service for small and
+medium businesses. It presents the services, shows the work, and turns visitors into
+project inquiries.
+
+Based on the design document "LOGICYN Digital Solutions, Software Design Document v1.0"
+(December 2, 2026). That document is a starting point, not a contract: where this plan
+differs, the reason is in **section 2**.
+
+## 1. Goals
+
+- A professional online presence that builds trust with small and local businesses.
+- Clear services, each with its own page.
+- Real work to show, honestly labeled.
+- An inquiry form that reaches the business inbox, every time.
+- Fast, accessible (WCAG 2.2 AA), findable on search engines, and easy to keep up to date.
+
+**Not in the first release:** client logins, payments, a CRM, a CMS, a price calculator.
+They are future ideas (section 7).
+
+## 2. Decisions
+
+| # | Decision | Why |
+|---|---|---|
+| 1 | **Next.js 16 + TypeScript + Tailwind CSS 4**, icons from Lucide, Zod for form checks. | As in the design document, and the same tools as TeamVory, so both projects are maintained the same way. |
+| 2 | **No database at first.** Services, projects and company details live in code (`src/content/`). Inquiries are emailed, not stored. | Nothing to host or back up. A database can be added later if inquiries need tracking (the model is in section 5). |
+| 3 | **Each service has its own page** (`/services/website-redesign`, …), plus an overview at `/services`. | *Changed from the document* (one services page). Separate pages rank better in search and can be linked from emails to specific businesses. |
+| 4 | **The inquiry form posts to a server action**, not to `/api/contact`. | *Changed from the document.* Same checks on the server, less code, and the form still works before the page's JavaScript has loaded. |
+| 5 | **Font: Manrope** for everything (bold for headings). | One of the two fonts in the document; its rounded, geometric letters sit closer to the logo than Inter. |
+| 6 | **Analytics: Vercel Web Analytics.** | No cookies and no personal data, so no cookie banner is needed. Counts visitors, pages, sources, button clicks and inquiries sent. |
+| 7 | **Spam protection: a hidden "honeypot" field, a minimum time to fill the form, and a limit per visitor.** | Invisible to real people. A visible challenge (Cloudflare Turnstile) can be added if spam gets through. |
+| 8 | **Honest content only.** Testimonials appear only once real ones exist. Concept projects are labeled "Concept" and never shown as client work. No claims about rankings, years of experience or results. | From the document, and it protects the business. |
+| 9 | **Email:** a Gmail account with an app password at first (as TeamVory's trial), Resend from the business domain at launch. | Free to start; the switch is one setting. |
+
+## 3. Pages
+
+| Page | Address | Contents |
+|---|---|---|
+| Home | `/` | Hero ("Your business deserves more than just a website."), services overview, featured work, why LOGICYN, how we work, final call to action. |
+| Services | `/services` | All six services as cards. |
+| One service | `/services/[slug]` | Description, benefits, typical uses, related work, call to action. |
+| Our work | `/our-work` | Projects with category, challenge, solution, technologies, screenshots, live link. |
+| One project | `/our-work/[slug]` | The full story of one project. |
+| About | `/about` | Who we are, mission, approach, values. |
+| Contact | `/contact` | The project inquiry form, email, service area. |
+| Privacy | `/privacy` | Privacy policy. |
+| Terms | `/terms` | Website terms. |
+
+Navigation: Home, Services, Our Work, About, Contact, and a **Start a Project** button
+(goes to `/contact`).
+
+**Starting services:** Custom Website Development, Website Redesign, E-commerce Development,
+Custom Web Applications, Business Automation and Integrations, Website Maintenance and Support.
+
+**First portfolio project:** TeamVory (employee scheduling web app, built from scratch and
+live). Shown as LOGICYN's own product, not as client work.
+
+## 4. Brand
+
+| Color | Hex | Use |
+|---|---|---|
+| Deep Forest Green | `#173F35` | Buttons, links, highlights |
+| Charcoal | `#252B29` | Headings, navigation, strong text |
+| Sage Green | `#527A61` | Icons and small accents, used sparingly |
+| Warm Ivory | `#F5F3EC` | Alternate section backgrounds |
+| White | `#FFFFFF` | Main background |
+
+Tagline: *Digital Solutions. Moving Business Forward.* Logo files: `brand/` (original) and
+`public/brand/` (transparent, for the site). Calm, spacious design; no heavy animation.
+
+## 5. Inquiry form
+
+Required: full name, email, service of interest, project description.
+Optional: business name, current website, budget range, timeline.
+
+The server checks every field again (Zod), rejects spam (decision 7), limits how often one
+visitor can send, then emails the inquiry to the business inbox with **Reply** going to the
+visitor. The visitor sees a clear success or error message; the button can't be pressed twice.
+Private details (keys, error internals) never reach the browser.
+
+If inquiries are ever stored, the model is: id, fullName, email, businessName, service,
+websiteUrl, projectDescription, budget, timeline, status (New, Contacted, In discussion,
+Proposal sent, Won, Closed), createdAt.
+
+## 6. Quality
+
+- **Responsive:** phones from 360 px up to large screens, no sideways scrolling.
+- **Accessible:** semantic HTML, keyboard use, visible focus, labels, contrast AA, one `h1` per page.
+- **Fast:** static pages, optimized images (`next/image`), no unnecessary scripts.
+  Targets: LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1.
+- **Search:** unique titles and descriptions, sitemap, robots.txt, Open Graph images,
+  Organization structured data.
+- **Security:** HTTPS, security headers on every page, server-side checks, secrets only in
+  environment variables, weekly dependency updates (Dependabot), `npm audit` in CI.
+- **Tests:** unit tests (Vitest) and browser tests on desktop and phone (Playwright), run by
+  GitHub Actions on every pull request.
+
+## 7. Milestones
+
+Each milestone is one branch and one pull request.
+
+| # | Milestone | Contents |
+|---|---|---|
+| M0 | Setup | Project, brand colors and font, logo files, tests, CI, Dependabot, security headers, this plan. |
+| M1 | Layout | Header with mobile menu, footer, page header and section components, 404 page. |
+| M2 | Home page | All home sections (decision 8 for testimonials). |
+| M3 | Services | Overview and six service pages, content in `src/content/services.ts`. |
+| M4 | Our work | Portfolio list and project pages, TeamVory first, with screenshots. |
+| M5 | About, contact and inquiry form | Form, email, spam protection, success and error states. |
+| M6 | Legal, SEO and analytics | Privacy, terms, sitemap, robots, Open Graph, structured data, Vercel Analytics. |
+| M7 | Review and launch | Full audit (accessibility, speed, phone), deploy, launch checklist. |
+
+**Future ideas** (from the design document): client portal, project tracking, document
+sharing, online payments and deposits, proposals, CRM, appointment booking, client
+dashboards, maintenance subscriptions.
+
+## 8. Open decisions
+
+| Item | Status |
+|---|---|
+| Business email address | Needed for M5 (a new Gmail account, like TeamVory, works to start). |
+| Domain (e.g. `logicyn.com`) | Can wait; the site works on a free Vercel address first. |
+| Hosting plan at launch | Vercel's free plan is for non-commercial use. A business site needs Vercel Pro (about $20 a month) or another host with a free commercial plan (for example Netlify). Decide before launch. |
+| Final service descriptions | Drafted in M3 for you to edit. |
+| Portfolio projects | TeamVory first; more as they are built (concepts labeled as such). |
+| Contact details shown: phone, social links, service area | Send them when ready. |
+| Legal name for Privacy and Terms | No registered business yet; same approach as TeamVory. |
