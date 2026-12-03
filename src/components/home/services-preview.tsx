@@ -8,6 +8,7 @@ export function ServicesPreview() {
   return (
     <Section
       id="services"
+      snug
       eyebrow="What we do"
       title="How we can help"
     >

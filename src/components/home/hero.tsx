@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 export function Hero() {
   return (
     <section className="overflow-hidden bg-linear-to-b from-ivory to-white">
-      <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 pt-14 pb-20 sm:px-6 sm:pt-20 lg:grid-cols-[1fr_1.1fr] lg:pb-24">
+      <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 pt-14 pb-12 sm:px-6 sm:pt-20 lg:grid-cols-[1fr_1.1fr] lg:pb-16">
         <div>
           <h1 className="text-4xl leading-[1.1] sm:text-5xl">
             A Smarter Way to Grow Your Business.

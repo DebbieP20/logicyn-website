@@ -21,7 +21,7 @@ function SampleCard() {
 export function HeroIllustration() {
   return (
     <div aria-hidden className="relative mx-auto w-full max-w-xl select-none lg:max-w-none">
-      <div className="relative pr-10 pb-12 sm:pr-16">
+      <div className="relative pr-10 pb-8 sm:pr-16">
         {/* Laptop: a browser window with a sample business site. */}
         <div className="overflow-hidden rounded-xl border border-charcoal/10 bg-white shadow-2xl shadow-forest/15">
           <div className="flex items-center gap-1.5 border-b border-charcoal/10 bg-ivory px-3 py-2">
