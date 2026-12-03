@@ -37,7 +37,7 @@ They are future ideas (section 7).
 
 | Page | Address | Contents |
 |---|---|---|
-| Home | `/` | Hero ("Your business deserves more than just a website."), services overview, featured work, why LOGICYN, how we work, final call to action. |
+| Home | `/` | Hero ("A Smarter Way to Grow Your Business."), services, featured work, why work with us, four simple steps, final call to action. Kept short (about 190 words). |
 | Services | `/services` | All six services as cards. |
 | One service | `/services/[slug]` | Description, benefits, typical uses, related work, call to action. |
 | Our work | `/our-work` | Projects with category, challenge, solution, technologies, screenshots, live link. |

@@ -8,15 +8,11 @@ export function Hero() {
     <section className="overflow-hidden bg-linear-to-b from-ivory to-white">
       <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 pt-14 pb-20 sm:px-6 sm:pt-20 lg:grid-cols-[1fr_1.1fr] lg:pb-24">
         <div>
-          <p className="inline-flex items-center gap-2 rounded-full border border-sage/30 bg-white px-3 py-1 text-sm font-semibold text-forest">
-            <span className="size-1.5 rounded-full bg-sage" aria-hidden />
-            {site.tagline}
-          </p>
-          <h1 className="mt-6 text-4xl leading-[1.1] sm:text-5xl">
-            Your business deserves more than just a website.
+          <h1 className="text-4xl leading-[1.1] sm:text-5xl">
+            A Smarter Way to Grow Your Business.
           </h1>
-          <p className="mt-5 text-xl font-semibold text-forest sm:text-2xl">
-            It deserves a digital solution built around you.
+          <p className="mt-5 max-w-lg text-lg font-medium text-forest sm:text-xl">
+            Custom websites and technology solutions designed to make a difference.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <ButtonLink href={site.cta.href} size="lg">

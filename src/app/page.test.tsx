@@ -7,8 +7,8 @@ import Home from "./page";
 describe("Home page", () => {
   it("leads with the headline and both calls to action", () => {
     render(<Home />);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Your business deserves more than just a website.");
-    expect(screen.getByText("It deserves a digital solution built around you.")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("A Smarter Way to Grow Your Business.");
+    expect(screen.getByText("Custom websites and technology solutions designed to make a difference.")).toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: /Start a Project/ })[0]).toHaveAttribute("href", "/contact");
     expect(screen.getByRole("link", { name: "Explore Services" })).toHaveAttribute("href", "/services");
   });
