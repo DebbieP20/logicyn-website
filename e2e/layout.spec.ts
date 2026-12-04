@@ -73,7 +73,7 @@ test("unknown pages show a friendly 404", async ({ page }) => {
 test("every page fits a small phone without sideways scrolling", async ({ page }) => {
   test.skip(test.info().project.name !== "phone", "phones only");
   await page.setViewportSize({ width: 360, height: 740 });
-  for (const path of ["/", ...pages.map((p) => p.path), "/services/automation-integrations", "/services/maintenance-support", "/privacy", "/terms", "/no-such-page", "/es", "/es/servicios/mantenimiento-y-soporte", "/es/contacto"]) {
+  for (const path of ["/", ...pages.map((p) => p.path), "/services/automation-integrations", "/services/maintenance-support", "/privacy", "/terms", "/no-such-page", "/es", "/es/servicios/mantenimiento-y-soporte", "/es/contacto", "/our-work/teamvory", "/es/nuestro-trabajo/teamvory"]) {
     await page.goto(path);
     const wide = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(wide, path).toBeLessThanOrEqual(360);

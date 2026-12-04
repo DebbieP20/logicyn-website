@@ -115,7 +115,7 @@ Each milestone is one branch and one pull request.
 | M2 | Home page | All home sections (decision 8 for testimonials). |
 | M3 | Services | Overview and six service pages, content in `src/content/services.ts`. Unknown addresses get a real 404 (`src/proxy.ts`). |
 | M3.5 | Languages | English and Spanish for every page so far (decision 10). |
-| M4 | Our work | Portfolio list and project pages, with screenshots (concept projects labeled). |
+| M4 | Our work | Portfolio list and project pages in both languages, TeamVory as an Independent project with screenshots. |
 | M5 | About, contact and inquiry form | Form, email, spam protection, success and error states. |
 | M6 | Legal, SEO and analytics | Privacy, terms, sitemap, robots, Open Graph, structured data, Vercel Analytics. |
 | M7 | Review and launch | Full audit (accessibility, speed, phone), deploy, launch checklist. |
