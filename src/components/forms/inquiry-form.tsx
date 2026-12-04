@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@vercel/analytics";
 import { CheckCircle2Icon, LoaderCircleIcon, SendIcon } from "lucide-react";
 import Link from "next/link";
 import { useActionState, useEffect, useRef, useState } from "react";
@@ -58,7 +59,9 @@ function FormBody({
   // Move attention to the message after sending, for screen readers and keyboard users.
   useEffect(() => {
     if (state.status !== "idle") alert.current?.focus();
-  }, [state]);
+    // Counted in the visit statistics (no personal details).
+    if (state.status === "success") track("Inquiry sent", { language: locale });
+  }, [state, locale]);
 
   if (state.status === "success") {
     return (

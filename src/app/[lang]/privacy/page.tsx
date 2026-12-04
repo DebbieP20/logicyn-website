@@ -1,21 +1,16 @@
 import type { Metadata } from "next";
-import { CtaBand } from "@/components/sections/cta-band";
-import { PageHeader } from "@/components/sections/page-header";
-import { getDictionary } from "@/i18n/dictionary";
+import { LegalPage } from "@/components/sections/legal-page";
+import { getLegal } from "@/content/legal";
+import { getLocale } from "@/i18n/dictionary";
 import { pageMetadata } from "@/i18n/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { t, locale } = await getDictionary();
-  return pageMetadata(locale, "/privacy", { title: t.privacy.title, description: t.privacy.intro });
+  const locale = await getLocale();
+  const doc = getLegal("privacy", locale);
+  return pageMetadata(locale, "/privacy", { title: doc.title, description: doc.description });
 }
 
-// Filled in by a later milestone (docs/technical-plan.md, section 7).
 export default async function Page() {
-  const { t } = await getDictionary();
-  return (
-    <>
-      <PageHeader title={t.privacy.title} intro={t.privacy.intro} />
-      <CtaBand />
-    </>
-  );
+  const locale = await getLocale();
+  return <LegalPage doc={getLegal("privacy", locale)} locale={locale} />;
 }
