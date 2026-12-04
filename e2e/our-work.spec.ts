@@ -11,12 +11,12 @@ test("Our Work lists TeamVory as an independent project and opens its page", asy
   }
 });
 
-test("the project's live site and code open in a new tab", async ({ page }) => {
+test("the project's live site opens in a new tab, with no code link", async ({ page }) => {
   await page.goto("/our-work/teamvory");
   const live = page.getByRole("link", { name: /Visit the live site/ });
   await expect(live).toHaveAttribute("href", "https://teamvory.vercel.app");
   await expect(live).toHaveAttribute("target", "_blank");
-  await expect(page.getByRole("link", { name: /View the code/ })).toHaveAttribute("href", "https://github.com/DebbieP20/teamvory");
+  await expect(page.getByRole("link", { name: /View the code/ })).toHaveCount(0);
 });
 
 test("the project page in Spanish", async ({ page }) => {

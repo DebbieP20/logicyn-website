@@ -129,7 +129,6 @@ const entries: ProjectEntry[] = [
       },
     ],
     liveUrl: "https://teamvory.vercel.app",
-    codeUrl: "https://github.com/DebbieP20/teamvory",
     featured: false,
   },
 ];
