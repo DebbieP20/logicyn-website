@@ -13,7 +13,7 @@ describe("visitor confirmation", () => {
     expect(e.html).toContain("Hi Jane,");
     expect(e.html).toContain("about Website Redesign");
     expect(e.html).toContain("What happens next");
-    expect(e.html).toContain(`${site}/email/logicyn-logo-light.png`);
+    expect(e.html).toContain(`${site}/email/logicyn-logo.png`);
     expect(e.text).toContain("1. We read your message");
   });
 

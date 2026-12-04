@@ -96,7 +96,7 @@ visitor can send, then emails the inquiry to the business inbox with **Reply** g
 visitor. The visitor sees a clear success or error message; the button can't be pressed twice.
 Private details (keys, error internals) never reach the browser.
 
-**Emails** (`src/lib/email-templates.ts`, designed: logo on forest green, white card, system
+**Emails** (`src/lib/email-templates.ts`, designed: the logo in its own colors on white with a forest-green line, white card, system
 fonts, plain-text version included):
 - **To the business:** every answer in a clear table, the project in a box, and a **Reply** button.
 - **To the visitor:** "We received your message", in their language, with the next steps.
