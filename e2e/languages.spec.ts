@@ -30,7 +30,7 @@ test("the Spanish menu uses Spanish addresses", async ({ page }) => {
   await openMenu(page, "Abrir menú");
   await page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Nosotros" }).click();
   await expect(page).toHaveURL("/es/nosotros");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Nosotros");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Sobre LOGICYN");
 });
 
 test("a Spanish service page links to the contact form with the service chosen", async ({ page }) => {

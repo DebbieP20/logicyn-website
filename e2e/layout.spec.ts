@@ -3,7 +3,7 @@ import { expect, type Page, test } from "@playwright/test";
 const pages = [
   { label: "Services", path: "/services", title: "How we can help" },
   { label: "Our Work", path: "/our-work", title: "Our Work" },
-  { label: "About", path: "/about", title: "About" },
+  { label: "About", path: "/about", title: "About LOGICYN" },
   { label: "Contact", path: "/contact", title: "Start a Project" },
 ];
 
