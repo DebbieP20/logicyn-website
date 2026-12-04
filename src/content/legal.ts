@@ -61,9 +61,7 @@ const privacy: Record<Locale, LegalDoc> = {
       },
       {
         heading: "Your choices",
-        paragraphs: [
-          "You can ask what information we have about you, or ask us to correct or delete it. If you live in a state with its own privacy law, such as California, you can use the rights it gives you, and we'll answer within the time it requires.",
-        ],
+        paragraphs: ["You can ask us at any time to see, correct or delete the information we have about you."],
         contactLink: "Contact us",
       },
       {
@@ -121,9 +119,7 @@ const privacy: Record<Locale, LegalDoc> = {
       },
       {
         heading: "Tus opciones",
-        paragraphs: [
-          "Puedes preguntarnos qué información tenemos sobre ti, o pedirnos que la corrijamos o la borremos. Si vives en un estado con su propia ley de privacidad, como California, puedes ejercer los derechos que te da, y te responderemos en el plazo que exige.",
-        ],
+        paragraphs: ["Puedes pedirnos en cualquier momento ver, corregir o borrar la información que tenemos sobre ti."],
         contactLink: "Contáctanos",
       },
       {

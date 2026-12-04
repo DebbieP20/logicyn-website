@@ -4,8 +4,11 @@
 export const site = {
   name: "LOGICYN Digital Solutions",
   shortName: "LOGICYN",
-  // The live address. Until a domain is bought this is the Vercel address.
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  // The live address: NEXT_PUBLIC_SITE_URL once there's a domain, otherwise the address
+  // Vercel gives the project (it sets VERCEL_PROJECT_PRODUCTION_URL on every build).
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
 
   /** Main menu: canonical (English) paths and the dictionary key for each label. */
   nav: [
