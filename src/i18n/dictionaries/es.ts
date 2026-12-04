@@ -110,7 +110,6 @@ const es: Dictionary = {
       { title: "Calidad", text: "Rápido, seguro y probado en celulares reales." },
       { title: "Compañía", text: "Contigo antes, durante y después del lanzamiento." },
     ],
-    languageTitle: "Inglés y español",
     languageText: "Hablamos inglés y español, para que hables con nosotros en el que prefieras.",
   },
   contact: {

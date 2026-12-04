@@ -1,4 +1,4 @@
-import { HandshakeIcon, LanguagesIcon, ScaleIcon, ShieldCheckIcon, SparklesIcon } from "lucide-react";
+import { HandshakeIcon, ScaleIcon, ShieldCheckIcon, SparklesIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { HowWeWork } from "@/components/home/how-we-work";
@@ -26,9 +26,6 @@ export default async function AboutPage() {
           <div>
             <h2 className="text-2xl sm:text-3xl">{t.about.missionTitle}</h2>
             <p className="mt-4 text-lg text-muted">{t.about.mission}</p>
-            <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-sage-light/60 px-4 py-2 text-sm font-semibold text-forest">
-              <LanguagesIcon className="size-4" aria-hidden /> {t.about.languageTitle}: {t.about.languageText}
-            </p>
           </div>
           <Image
             src="/brand/logicyn-mark.png"

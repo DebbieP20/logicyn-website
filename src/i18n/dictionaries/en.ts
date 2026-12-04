@@ -108,7 +108,6 @@ const en = {
       { title: "Quality", text: "Fast, secure and tested on real phones." },
       { title: "Partnership", text: "Here before, during and after launch." },
     ],
-    languageTitle: "English and Spanish",
     languageText: "We speak English and Spanish, so you can talk to us in the one you prefer.",
   },
   contact: {
