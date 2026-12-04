@@ -133,7 +133,7 @@ Each milestone is one branch and one pull request.
 | M4 | Our work | Portfolio list and project pages in both languages, TeamVory as an Independent project with screenshots. |
 | M5 | About, contact and inquiry form | Form in both languages, email to the business with Reply to the visitor, spam protection (hidden field, minimum time, limit per visitor), success and error states. |
 | M6 | Legal, SEO and analytics | Privacy and Terms (both languages), sitemap, robots, sharing picture, business details for Google, Vercel Analytics, hidden from search until launch. |
-| M7 | Review and launch | Full audit (accessibility, speed, phone), deploy, launch checklist. |
+| M7 | Review and launch | Whole-site audit kept as a test (`e2e/audit.spec.ts`: accessibility, titles, links, phone widths), speed checked, `docs/launch-checklist.md`. |
 
 **Future ideas** (from the design document): client portal, project tracking, document
 sharing, online payments and deposits, proposals, CRM, appointment booking, client

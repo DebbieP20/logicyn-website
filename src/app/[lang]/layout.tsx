@@ -57,8 +57,9 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         </main>
         <SiteFooter />
         <OrganizationData description={t.meta.description} locale={locale} />
-        {/* Visitor statistics without cookies or personal data (technical plan, decision 6). */}
-        <Analytics />
+        {/* Visitor statistics without cookies or personal data (technical plan, decision 6).
+            Only on Vercel, which serves the statistics script. */}
+        {process.env.VERCEL && <Analytics />}
       </body>
     </html>
   );

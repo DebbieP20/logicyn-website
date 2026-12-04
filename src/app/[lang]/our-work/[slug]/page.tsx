@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/our-work/[
   const { slug } = await params;
   const project = getProject(locale, slug);
   if (!project) return {};
-  return pageMetadata(locale, `/our-work/${slug}`, { title: project.name, description: project.summary });
+  return pageMetadata(locale, `/our-work/${slug}`, { title: `${project.name}: ${project.category}`, description: project.summary });
 }
 
 export default async function ProjectPage({ params }: PageProps<"/[lang]/our-work/[slug]">) {
@@ -43,7 +43,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/our-wor
           <div className="mt-8 grid items-center gap-10 lg:grid-cols-[1fr_1.25fr]">
             <div>
               <p className="flex flex-wrap items-center gap-2 text-sm font-semibold">
-                <span className="text-sage">{project.category}</span>
+                <span className="text-sage-dark">{project.category}</span>
                 <KindBadge project={project} t={t} />
               </p>
               <h1 className="mt-3 text-4xl sm:text-5xl">{project.name}</h1>
@@ -81,7 +81,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/our-wor
               </li>
             ))}
           </ul>
-          <h3 className="mt-8 text-sm font-bold tracking-wide text-sage uppercase">{t.work.technologies}</h3>
+          <h3 className="mt-8 text-sm font-bold tracking-wide text-sage-dark uppercase">{t.work.technologies}</h3>
           <div className="mt-3">
             <TechList project={project} t={t} />
           </div>

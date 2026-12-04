@@ -46,9 +46,14 @@ export function localizePath(locale: Locale, canonicalPath: string): string {
   return out + (query ? `?${query}` : "") + (hash ? `#${hash}` : "");
 }
 
-/** What the visitor's address means: its language and its canonical (English) path. */
+/**
+ * What an address means: its language and its canonical (English) path. Accepts the
+ * visitor's address (/es/servicios) and the internal one the proxy rewrites it to
+ * (/en/services, /es/services), which is what pages see while they're being prepared.
+ */
 export function parsePath(pathname: string): { locale: Locale; canonicalPath: string } {
   const parts = split(pathname);
+  if (parts[0] === defaultLocale) return { locale: defaultLocale, canonicalPath: `/${parts.slice(1).join("/")}` };
   if (parts[0] && isLocale(parts[0]) && parts[0] !== defaultLocale) {
     const locale = parts[0] as Exclude<Locale, "en">;
     const words = parts.slice(1).map((s) => reverse[locale][s] ?? s);

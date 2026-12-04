@@ -36,7 +36,7 @@ export function ProjectCard({
       </div>
       <div className="flex flex-col justify-center p-6 sm:p-8">
         <p className="flex flex-wrap items-center gap-2 text-sm font-semibold">
-          <span className="text-sage">{project.category}</span>
+          <span className="text-sage-dark">{project.category}</span>
           <KindBadge project={project} t={t} />
         </p>
         <Heading className="mt-3 text-3xl">{project.name}</Heading>

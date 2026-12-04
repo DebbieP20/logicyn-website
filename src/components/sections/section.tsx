@@ -37,7 +37,7 @@ export function Section({
           compact ? "pb-12 sm:pb-14" : "pb-16 sm:pb-24",
         )}
       >
-        {eyebrow && <p className={cn("text-sm font-bold tracking-wide uppercase", dark ? "text-sage-light" : "text-sage")}>{eyebrow}</p>}
+        {eyebrow && <p className={cn("text-sm font-bold tracking-wide uppercase", dark ? "text-sage-light" : "text-sage-dark")}>{eyebrow}</p>}
         {title && <h2 className={cn("mt-2 max-w-3xl text-3xl sm:text-4xl", dark && "text-white")}>{title}</h2>}
         {intro && <p className={cn("mt-4 max-w-2xl text-lg", dark ? "text-white/80" : "text-muted")}>{intro}</p>}
         <div className={cn(title || intro ? (compact ? "mt-8" : "mt-12") : undefined)}>{children}</div>
