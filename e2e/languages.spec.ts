@@ -16,11 +16,11 @@ test("the Spanish home page is in Spanish, with lang=es", async ({ page }) => {
 
 test("the language switch keeps you on the same page", async ({ page }) => {
   await page.goto("/services/website-redesign");
-  await page.getByRole("navigation", { name: "Language" }).first().getByRole("link", { name: "Español" }).click();
+  await page.getByRole("navigation", { name: "Language" }).first().getByRole("link", { name: /Español/ }).click();
   await expect(page).toHaveURL("/es/servicios/rediseno-web");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Rediseño de sitios web");
 
-  await page.getByRole("navigation", { name: "Idioma" }).first().getByRole("link", { name: "English" }).click();
+  await page.getByRole("navigation", { name: "Idioma" }).first().getByRole("link", { name: /English/ }).click();
   await expect(page).toHaveURL("/services/website-redesign");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Website Redesign");
 });

@@ -13,7 +13,7 @@ websites and digital solutions for small and medium businesses.
 - Turns visitors into project inquiries through a checked, spam-protected form that
   emails the business inbox.
 
-The full plan, decisions and milestones are in [`docs/technical-plan.md`](docs/technical-plan.md).
+The full plan, decisions and milestones are in [`docs/technical-plan.md`](docs/technical-plan.md); what is left before launch is in [`docs/launch-checklist.md`](docs/launch-checklist.md).
 
 ## Built with
 

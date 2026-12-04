@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { type Locale, locales } from "@/i18n/config";
+import { type Locale, localeNames, locales } from "@/i18n/config";
 import { switchLocale } from "@/i18n/routes";
 import { cn } from "@/lib/utils";
 
@@ -18,13 +18,14 @@ export function LanguageSwitch({ locale, label, className }: { locale: Locale; l
           hrefLang={l}
           lang={l}
           aria-current={l === locale ? "true" : undefined}
-          aria-label={l === "en" ? "English" : "Español"}
           className={cn(
             "rounded-md px-2 py-1.5 uppercase transition-colors",
             l === locale ? "bg-forest text-white" : "text-charcoal/70 hover:text-forest",
           )}
         >
           {l}
+          {/* Read as "EN (English)": the visible letters stay part of the name (WCAG 2.5.3). */}
+          <span className="sr-only"> ({localeNames[l]})</span>
         </Link>
       ))}
     </nav>

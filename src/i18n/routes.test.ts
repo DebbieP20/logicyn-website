@@ -22,6 +22,14 @@ describe("localized addresses", () => {
     expect(parsePath("/es/servicios/tiendas-en-linea")).toEqual({ locale: "es", canonicalPath: "/services/e-commerce" });
   });
 
+  it("understands the internal addresses pages see while being prepared", () => {
+    expect(parsePath("/en/services")).toEqual({ locale: "en", canonicalPath: "/services" });
+    expect(parsePath("/en")).toEqual({ locale: "en", canonicalPath: "/" });
+    expect(parsePath("/es/services/website-redesign")).toEqual({ locale: "es", canonicalPath: "/services/website-redesign" });
+    expect(switchLocale("/en/services", "es")).toBe("/es/servicios");
+    expect(switchLocale("/es/services", "en")).toBe("/services");
+  });
+
   it("switches between languages on the same page", () => {
     expect(switchLocale("/services/web-applications", "es")).toBe("/es/servicios/aplicaciones-web");
     expect(switchLocale("/es/servicios/aplicaciones-web", "en")).toBe("/services/web-applications");

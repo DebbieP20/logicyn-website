@@ -6,6 +6,8 @@
   --color-forest-dark: #0f2c25;
   --color-charcoal: #252b29;
   --color-sage: #527a61;
+  /* Sage for small text: passes WCAG AA contrast on white, ivory and sage-light. */
+  --color-sage-dark: #456a53;
   --color-sage-light: #dfe8e1;
   --color-ivory: #f5f3ec;
   --color-muted: #5b6360;
