@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { TEST_INBOX, hasInquiryFrom, uniqueEmail, waitForInquiry } from "./helpers";
+import { TEST_INBOX, hasInquiryFrom, uniqueEmail, waitForConfirmation, waitForInquiry } from "./helpers";
 
 test("an empty form shows a message for each required field", async ({ page }) => {
   await page.goto("/contact");
@@ -44,6 +44,16 @@ test("sending an inquiry emails the business, with Reply going to the visitor", 
   expect(sent.text).toContain("Budget: $1,000 – $3,000");
   expect(sent.text).toContain("Timeline: Within a month");
   expect(sent.text).toContain("We'd like to sell cakes online for pickup.");
+  expect(sent.html).toContain("Reply to Jane");
+
+  // The visitor gets a designed confirmation, without their message in it.
+  const confirmation = await waitForConfirmation(email);
+  expect(confirmation.subject).toBe("We received your message · LOGICYN Digital Solutions");
+  expect(confirmation.replyTo).toBe(TEST_INBOX);
+  expect(confirmation.fromName).toBe("LOGICYN Digital Solutions");
+  expect(confirmation.html).toContain("Hi Jane,");
+  expect(confirmation.html).toContain("about Online Stores");
+  expect(confirmation.html).not.toContain("sell cakes");
 
   await page.getByRole("button", { name: "Send another message" }).click();
   await expect(page.getByLabel("Full name")).toHaveValue("");
@@ -70,6 +80,10 @@ test("the Spanish form works in Spanish, and the email says so", async ({ page }
   const sent = await waitForInquiry(email);
   expect(sent.text).toContain("(Spanish)");
   expect(sent.subject).toContain("Website Redesign");
+  const confirmation = await waitForConfirmation(email);
+  expect(confirmation.subject).toBe("Recibimos tu mensaje · LOGICYN Digital Solutions");
+  expect(confirmation.html).toContain("Hola, Ana:");
+  expect(confirmation.html).toContain("sobre Rediseño web");
 });
 
 test("a bot that fills the hidden field is told it worked, but nothing is sent", async ({ page }) => {
@@ -84,6 +98,9 @@ test("a bot that fills the hidden field is told it worked, but nothing is sent",
   await expect(page.getByRole("heading", { name: "Thank you! Your message was sent." })).toBeVisible();
   await page.waitForTimeout(500);
   expect(await hasInquiryFrom(email)).toBe(false);
+  // …and the address typed in gets nothing either.
+  const { readFile } = await import("node:fs/promises");
+  expect(await readFile(".playwright/emails.jsonl", "utf8").catch(() => "")).not.toContain(email);
 });
 
 test("the About page has the mission and values", async ({ page }) => {

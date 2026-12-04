@@ -168,6 +168,16 @@ const es: Dictionary = {
       { title: "Consulta gratis", text: "Una llamada corta para planear tu proyecto. Sin compromiso." },
     ],
   },
+  email: {
+    subject: "Recibimos tu mensaje",
+    preheader: "Gracias por contactar a LOGICYN. Esto es lo que sigue.",
+    greeting: "Hola, {name}:",
+    thanks: "Gracias por contactar a LOGICYN Digital Solutions. Recibimos tu mensaje sobre {service} y te responderemos pronto.",
+    yourProject: "tu proyecto",
+    replyNote: "¿Quieres agregar algo? Solo responde a este correo.",
+    signoff: "El equipo de LOGICYN",
+    footer: "Recibiste este correo porque alguien envió un mensaje desde nuestro sitio web con esta dirección. Si no fuiste tú, puedes ignorarlo.",
+  },
   notFound: {
     eyebrow: "Página no encontrada",
     title: "No encontramos esa página.",

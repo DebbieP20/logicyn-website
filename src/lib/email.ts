@@ -4,7 +4,15 @@ import nodemailer, { type Transporter } from "nodemailer";
 import { Resend } from "resend";
 import { emailCaptureFile } from "@/lib/test-switches";
 
-export type Email = { to: string; subject: string; text: string; html?: string; replyTo?: string };
+export type Email = {
+  to: string;
+  subject: string;
+  text: string;
+  html?: string;
+  replyTo?: string;
+  /** The name shown as the sender. Defaults to "LOGICYN Website". */
+  fromName?: string;
+};
 
 const SENDER_NAME = "LOGICYN Website";
 
@@ -54,9 +62,12 @@ export async function sendEmail(email: Email): Promise<boolean> {
 }
 
 async function sendWithResend(email: Email): Promise<boolean> {
+  const { fromName, ...message } = email;
+  // EMAIL_FROM is "Name <address>"; the address stays, the name follows the email.
+  const address = (process.env.EMAIL_FROM ?? "onboarding@resend.dev").replace(/^.*<(.+)>\s*$/, "$1").trim();
   const { error } = await new Resend(process.env.RESEND_API_KEY).emails.send({
-    from: process.env.EMAIL_FROM ?? `${SENDER_NAME} <onboarding@resend.dev>`,
-    ...email,
+    from: `${fromName ?? SENDER_NAME} <${address}>`,
+    ...message,
   });
   if (error) {
     console.error("Email failed", error);
@@ -75,6 +86,7 @@ async function sendWithGmail(email: Email): Promise<boolean> {
     // Google shows app passwords in groups of four; the spaces aren't part of it.
     auth: { user: process.env.GMAIL_USER, pass: process.env.GMAIL_APP_PASSWORD!.replace(/\s/g, "") },
   });
-  await gmail.sendMail({ from: { name: SENDER_NAME, address: process.env.GMAIL_USER! }, ...email });
+  const { fromName, ...message } = email;
+  await gmail.sendMail({ from: { name: fromName ?? SENDER_NAME, address: process.env.GMAIL_USER! }, ...message });
   return true;
 }
