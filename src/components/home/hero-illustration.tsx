@@ -18,7 +18,7 @@ function SampleCard() {
   );
 }
 
-export function HeroIllustration() {
+export function HeroIllustration({ labels }: { labels: { phone: string; fast: string; secure: string } }) {
   return (
     <div aria-hidden className="relative mx-auto w-full max-w-xl select-none lg:max-w-none">
       <div className="relative pr-10 pb-8 sm:pr-16">
@@ -87,13 +87,13 @@ export function HeroIllustration() {
 
         {/* What every site gets. */}
         <span className="absolute top-[30%] -left-6 hidden items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-charcoal shadow-lg shadow-forest/10 ring-1 ring-charcoal/5 sm:inline-flex">
-          <SmartphoneIcon className="size-3.5 text-forest" /> Phone-friendly
+          <SmartphoneIcon className="size-3.5 text-forest" /> {labels.phone}
         </span>
         <span className="absolute top-[56%] -left-3 hidden items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-charcoal shadow-lg shadow-forest/10 ring-1 ring-charcoal/5 sm:inline-flex">
-          <GaugeIcon className="size-3.5 text-forest" /> Fast loading
+          <GaugeIcon className="size-3.5 text-forest" /> {labels.fast}
         </span>
         <span className="absolute bottom-3 left-6 hidden items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-charcoal shadow-lg shadow-forest/10 ring-1 ring-charcoal/5 sm:inline-flex">
-          <ShieldCheckIcon className="size-3.5 text-forest" /> Secure
+          <ShieldCheckIcon className="size-3.5 text-forest" /> {labels.secure}
         </span>
       </div>
     </div>

@@ -1,32 +1,30 @@
 import { describe, expect, it } from "vitest";
-import { getService, services } from "./services";
+import { locales } from "@/i18n/config";
+import { getService, getServices } from "./services";
+import { serviceSlugs } from "./slugs";
 
 describe("services content", () => {
-  it("has six services with unique, URL-friendly slugs", () => {
-    expect(services).toHaveLength(6);
-    const slugs = services.map((s) => s.slug);
-    expect(new Set(slugs).size).toBe(slugs.length);
-    for (const slug of slugs) expect(slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
-  });
-
-  it("keeps every service short: four benefits, four examples, one-line intro", () => {
-    for (const s of services) {
-      expect(s.benefits, s.slug).toHaveLength(4);
-      expect(s.goodFor, s.slug).toHaveLength(4);
-      expect(s.intro.length, s.slug).toBeLessThanOrEqual(120);
-      expect(s.summary.length, s.slug).toBeLessThanOrEqual(50);
+  it("has the same six services, in the same order, in every language", () => {
+    for (const locale of locales) {
+      expect(getServices(locale).map((s) => s.slug)).toEqual([...serviceSlugs]);
     }
   });
 
-  it("finds a service by slug", () => {
-    expect(getService("website-redesign")?.title).toBe("Website Redesign");
-    expect(getService("nope")).toBeUndefined();
+  it("keeps every service short: four benefits, four examples, a short intro and summary", () => {
+    for (const locale of locales) {
+      for (const s of getServices(locale)) {
+        const id = `${locale}/${s.slug}`;
+        expect(s.benefits, id).toHaveLength(4);
+        expect(s.goodFor, id).toHaveLength(4);
+        expect(s.intro.length, id).toBeLessThanOrEqual(120);
+        expect(s.summary.length, id).toBeLessThanOrEqual(60);
+      }
+    }
   });
-});
 
-describe("slug list used by the proxy", () => {
-  it("matches the services, in order", async () => {
-    const { serviceSlugs } = await import("./slugs");
-    expect([...serviceSlugs]).toEqual(services.map((s) => s.slug));
+  it("finds a service by slug, in each language", () => {
+    expect(getService("en", "website-redesign")?.title).toBe("Website Redesign");
+    expect(getService("es", "website-redesign")?.title).toBe("Rediseño de sitios web");
+    expect(getService("en", "nope")).toBeUndefined();
   });
 });

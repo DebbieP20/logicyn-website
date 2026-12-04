@@ -1,15 +1,11 @@
 import { Section } from "@/components/sections/section";
+import { getDictionary } from "@/i18n/dictionary";
 
-const steps = [
-  { title: "Talk", text: "Tell us what you need." },
-  { title: "Plan", text: "A clear quote. No surprises." },
-  { title: "Build", text: "See progress as we go." },
-  { title: "Launch", text: "Go live, with support after." },
-];
-
-export function HowWeWork({ compact = false }: { compact?: boolean }) {
+export async function HowWeWork({ compact = false }: { compact?: boolean }) {
+  const { t } = await getDictionary();
+  const steps = t.home.steps;
   return (
-    <Section id="process" compact={compact} eyebrow="How it works" title="Four simple steps">
+    <Section id="process" compact={compact} eyebrow={t.home.stepsEyebrow} title={t.home.stepsTitle}>
       <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
         {steps.map((step, i) => (
           <li key={step.title} className="relative rounded-2xl border border-charcoal/10 bg-white p-6 lg:border-0 lg:p-0">

@@ -7,6 +7,7 @@ websites and digital solutions for small and medium businesses.
 
 ## What it does
 
+- In English and Spanish (`/es`), with a language switch on every page.
 - Presents the services, each on its own page.
 - Shows real work, with concept projects clearly labeled.
 - Turns visitors into project inquiries through a checked, spam-protected form that
@@ -38,9 +39,10 @@ npm run dev          # http://localhost:3000
 ## Project layout
 
 ```
-src/app/         pages and layouts
+src/app/[lang]/  pages and layouts (one set, served in both languages)
 src/components/  reusable pieces (layout, sections, forms)
-src/content/     services, projects and company details
+src/content/     services, projects and company details (both languages)
+src/i18n/        English and Spanish text, translated addresses
 src/lib/         site settings, validation, email
 e2e/             browser tests
 docs/            technical plan

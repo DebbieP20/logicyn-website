@@ -1,11 +1,13 @@
 import { Section } from "@/components/sections/section";
 import { testimonials } from "@/content/testimonials";
+import { getDictionary } from "@/i18n/dictionary";
 
 /** Shown only once there are real testimonials (technical plan, decision 8). */
-export function Testimonials() {
+export async function Testimonials() {
   if (testimonials.length === 0) return null;
+  const { t } = await getDictionary();
   return (
-    <Section id="testimonials" tone="ivory" eyebrow="Testimonials" title="What our clients say">
+    <Section id="testimonials" tone="ivory" eyebrow={t.home.testimonialsEyebrow} title={t.home.testimonialsTitle}>
       <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {testimonials.map((t) => (
           <li key={t.name}>
