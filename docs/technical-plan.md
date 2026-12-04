@@ -87,6 +87,12 @@ visitor can send, then emails the inquiry to the business inbox with **Reply** g
 visitor. The visitor sees a clear success or error message; the button can't be pressed twice.
 Private details (keys, error internals) never reach the browser.
 
+**Settings** (Vercel → Environment Variables, Production only; see `.env.example`):
+`GMAIL_USER` and `GMAIL_APP_PASSWORD` (the LOGICYN Gmail account and its app password),
+`INQUIRY_INBOX` (optional, defaults to `GMAIL_USER`), `IP_HASH_SALT` (any random text),
+`NEXT_PUBLIC_SITE_URL`. Previews have no email settings: inquiries there only go to the log.
+On the live site with no email settings, the form says it failed rather than pretending.
+
 If inquiries are ever stored, the model is: id, fullName, email, businessName, service,
 websiteUrl, projectDescription, budget, timeline, status (New, Contacted, In discussion,
 Proposal sent, Won, Closed), createdAt.
@@ -116,7 +122,7 @@ Each milestone is one branch and one pull request.
 | M3 | Services | Overview and six service pages, content in `src/content/services.ts`. Unknown addresses get a real 404 (`src/proxy.ts`). |
 | M3.5 | Languages | English and Spanish for every page so far (decision 10). |
 | M4 | Our work | Portfolio list and project pages in both languages, TeamVory as an Independent project with screenshots. |
-| M5 | About, contact and inquiry form | Form, email, spam protection, success and error states. |
+| M5 | About, contact and inquiry form | Form in both languages, email to the business with Reply to the visitor, spam protection (hidden field, minimum time, limit per visitor), success and error states. |
 | M6 | Legal, SEO and analytics | Privacy, terms, sitemap, robots, Open Graph, structured data, Vercel Analytics. |
 | M7 | Review and launch | Full audit (accessibility, speed, phone), deploy, launch checklist. |
 
