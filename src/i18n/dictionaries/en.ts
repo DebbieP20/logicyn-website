@@ -166,14 +166,6 @@ const en = {
       { title: "Free consultation", text: "A short call to plan your project. No obligation." },
     ],
   },
-  privacy: {
-    title: "Privacy Policy",
-    intro: "What information this website collects and how it is used.",
-  },
-  terms: {
-    title: "Terms",
-    intro: "The terms for using this website.",
-  },
   notFound: {
     eyebrow: "Page not found",
     title: "We couldn't find that page.",

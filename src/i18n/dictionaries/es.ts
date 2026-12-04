@@ -168,14 +168,6 @@ const es: Dictionary = {
       { title: "Consulta gratis", text: "Una llamada corta para planear tu proyecto. Sin compromiso." },
     ],
   },
-  privacy: {
-    title: "Política de privacidad",
-    intro: "Qué información recopila este sitio web y cómo se usa.",
-  },
-  terms: {
-    title: "Términos",
-    intro: "Los términos de uso de este sitio web.",
-  },
   notFound: {
     eyebrow: "Página no encontrada",
     title: "No encontramos esa página.",

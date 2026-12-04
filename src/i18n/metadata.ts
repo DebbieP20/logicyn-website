@@ -21,6 +21,15 @@ export function pageMetadata(
         "x-default": localizePath("en", canonicalPath),
       },
     },
-    openGraph: { locale: locale === "es" ? "es_US" : "en_US", title, description },
+    openGraph: {
+      type: "website",
+      siteName: "LOGICYN Digital Solutions",
+      locale: locale === "es" ? "es_US" : "en_US",
+      url: localizePath(locale, canonicalPath),
+      ...(title ? { title } : {}),
+      description,
+      images: [{ url: "/og/logicyn.png", width: 1200, height: 630, alt: "LOGICYN Digital Solutions" }],
+    },
+    twitter: { card: "summary_large_image", images: ["/og/logicyn.png"] },
   };
 }

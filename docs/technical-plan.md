@@ -28,7 +28,7 @@ They are future ideas (section 7).
 | 3 | **Each service has its own page** (`/services/website-redesign`, …), plus an overview at `/services`. | *Changed from the document* (one services page). Separate pages rank better in search and can be linked from emails to specific businesses. |
 | 4 | **The inquiry form posts to a server action**, not to `/api/contact`. | *Changed from the document.* Same checks on the server, less code, and the form still works before the page's JavaScript has loaded. |
 | 5 | **Font: Manrope** for everything (bold for headings). | One of the two fonts in the document; its rounded, geometric letters sit closer to the logo than Inter. |
-| 6 | **Analytics: Vercel Web Analytics.** | No cookies and no personal data, so no cookie banner is needed. Counts visitors, pages, sources, button clicks and inquiries sent. |
+| 6 | **Analytics: Vercel Web Analytics.** Turn it on once in Vercel → project → Analytics. Each sent inquiry is counted as the event "Inquiry sent" (custom events need a paid Vercel plan; page visits are counted on the free one). | No cookies and no personal data, so no cookie banner is needed. Counts visitors, pages, sources and devices. |
 | 7 | **Spam protection: a hidden "honeypot" field, a minimum time to fill the form, and a limit per visitor.** | Invisible to real people. A visible challenge (Cloudflare Turnstile) can be added if spam gets through. |
 | 8 | **Honest content only.** Testimonials appear only once real ones exist. Concept projects are labeled "Concept" and never shown as client work. No claims about rankings, years of experience or results. | From the document, and it protects the business. |
 | 9 | **Email:** a Gmail account with an app password at first, Resend from the business domain at launch. | Free to start; the switch is one setting. |
@@ -63,6 +63,15 @@ can be added next to it, labeled **Concept**. The home page's "Featured work" st
 `src/content/`. Pages are in `src/app/[lang]/`; `src/proxy.ts` maps the visitor's address
 to them (`src/i18n/routes.ts` holds the Spanish words) and sends unknown addresses to a
 prebuilt not-found page, so they get a real 404.
+
+**Search engines:** `src/app/sitemap.ts` lists every page with its Spanish version,
+`src/app/robots.ts` and a `noindex` tag keep the site **out of search results until launch**:
+set `SITE_LAUNCHED=true` in Vercel's Production settings, then redeploy. Every page shares
+`public/og/logicyn.png` (made by `scripts/make-og-image.mjs`) when posted on social media,
+and the layout describes the business for Google (schema.org `ProfessionalService`).
+
+**Legal:** Privacy Policy and Terms live in `src/content/legal.ts` (both languages) and
+describe what the site really does. Review before launch (section 8).
 
 ## 4. Brand
 
@@ -123,7 +132,7 @@ Each milestone is one branch and one pull request.
 | M3.5 | Languages | English and Spanish for every page so far (decision 10). |
 | M4 | Our work | Portfolio list and project pages in both languages, TeamVory as an Independent project with screenshots. |
 | M5 | About, contact and inquiry form | Form in both languages, email to the business with Reply to the visitor, spam protection (hidden field, minimum time, limit per visitor), success and error states. |
-| M6 | Legal, SEO and analytics | Privacy, terms, sitemap, robots, Open Graph, structured data, Vercel Analytics. |
+| M6 | Legal, SEO and analytics | Privacy and Terms (both languages), sitemap, robots, sharing picture, business details for Google, Vercel Analytics, hidden from search until launch. |
 | M7 | Review and launch | Full audit (accessibility, speed, phone), deploy, launch checklist. |
 
 **Future ideas** (from the design document): client portal, project tracking, document
@@ -141,4 +150,5 @@ dashboards, maintenance subscriptions.
 | Portfolio projects | TeamVory (Independent project) in M4; concepts can follow. |
 | Spanish text | Drafted with "tú"; to be reviewed by the owner. |
 | Contact details shown: phone, social links, service area | Send them when ready. |
-| Legal name for Privacy and Terms | No registered business yet; add it before launch. |
+| Legal name for Privacy and Terms | No registered business yet; add it before launch, and have Privacy and Terms reviewed by someone who knows the rules where the business operates. |
+| Listing in search engines | Off until launch: set `SITE_LAUNCHED=true` (Production) and redeploy. Then add the site to Google Search Console and submit `/sitemap.xml`. |

@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -5,6 +6,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { localizePath } from "@/i18n/routes";
+import { allowIndexing } from "@/lib/indexing";
 import { site } from "@/lib/site";
 import "../globals.css";
 
@@ -20,6 +22,8 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(site.url),
     title: { default: `${site.name} | ${t.meta.tagline}`, template: `%s | ${site.shortName}` },
     description: t.meta.description,
+    // Hidden from search engines until launch (src/lib/indexing.ts).
+    robots: allowIndexing() ? { index: true, follow: true } : { index: false, follow: false },
   };
 }
 
@@ -52,7 +56,37 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
           {children}
         </main>
         <SiteFooter />
+        <OrganizationData description={t.meta.description} locale={locale} />
+        {/* Visitor statistics without cookies or personal data (technical plan, decision 6). */}
+        <Analytics />
       </body>
     </html>
+  );
+}
+
+/** Who the business is, in the format search engines read (schema.org). Only facts. */
+function OrganizationData({ description, locale }: { description: string; locale: string }) {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: site.name,
+    url: site.url,
+    logo: `${site.url}/brand/logicyn-logo.png`,
+    image: `${site.url}/og/logicyn.png`,
+    description,
+    slogan: "Digital Solutions. Moving Business Forward.",
+    areaServed: { "@type": "Country", name: "United States" },
+    knowsLanguage: ["en", "es"],
+    inLanguage: locale,
+    ...(site.contact.email ? { email: site.contact.email } : {}),
+    ...(site.contact.phone ? { telephone: site.contact.phone } : {}),
+    ...(site.contact.social.length ? { sameAs: site.contact.social.map((s) => s.href) } : {}),
+  };
+  return (
+    <script
+      type="application/ld+json"
+      // Built from our own constants; "<" is escaped so nothing can close the script tag.
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
+    />
   );
 }
