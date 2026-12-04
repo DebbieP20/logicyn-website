@@ -109,7 +109,7 @@ const en = {
       { title: "Partnership", text: "Here before, during and after launch." },
     ],
     languageTitle: "English and Spanish",
-    languageText: "We work in both languages, so you can talk to us in the one you prefer.",
+    languageText: "We speak English and Spanish, so you can talk to us in the one you prefer.",
   },
   contact: {
     title: "Start a Project",

@@ -111,7 +111,7 @@ const es: Dictionary = {
       { title: "Compañía", text: "Contigo antes, durante y después del lanzamiento." },
     ],
     languageTitle: "Inglés y español",
-    languageText: "Trabajamos en los dos idiomas, para que hables con nosotros en el que prefieras.",
+    languageText: "Hablamos inglés y español, para que hables con nosotros en el que prefieras.",
   },
   contact: {
     title: "Empieza tu proyecto",
