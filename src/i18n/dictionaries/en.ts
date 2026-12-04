@@ -166,6 +166,16 @@ const en = {
       { title: "Free consultation", text: "A short call to plan your project. No obligation." },
     ],
   },
+  email: {
+    subject: "We received your message",
+    preheader: "Thanks for contacting LOGICYN. Here's what happens next.",
+    greeting: "Hi {name},",
+    thanks: "Thank you for contacting LOGICYN Digital Solutions. We received your message about {service} and will get back to you soon.",
+    yourProject: "your project",
+    replyNote: "Have something to add? Just reply to this email.",
+    signoff: "The LOGICYN team",
+    footer: "You received this email because someone sent a message through our website using this address. If it wasn't you, you can ignore it.",
+  },
   notFound: {
     eyebrow: "Page not found",
     title: "We couldn't find that page.",
