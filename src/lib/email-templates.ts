@@ -23,7 +23,7 @@ export function escapeHtml(value: string): string {
 /** Keeps line breaks from a textarea. */
 const paragraphs = (value: string) => escapeHtml(value).replace(/\r?\n/g, "<br>");
 
-/** The shared frame: logo on forest green, a white card, and a quiet footer. */
+/** The shared frame: the logo in its own colors on white (as on the website), a white card, and a quiet footer. */
 function frame({ lang, preheader, body, footer, siteUrl }: { lang: string; preheader: string; body: string; footer: string; siteUrl: string }) {
   return `<!doctype html>
 <html lang="${lang}">
@@ -38,9 +38,9 @@ function frame({ lang, preheader, body, footer, siteUrl }: { lang: string; prehe
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.ivory};">
   <tr><td align="center" style="padding:32px 16px;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background:${C.white};border-radius:12px;overflow:hidden;border:1px solid ${C.line};">
-      <tr><td style="background:${C.forest};padding:26px 32px;">
+      <tr><td style="background:${C.white};padding:24px 32px 22px;border-bottom:3px solid ${C.forest};">
         <a href="${siteUrl}" style="text-decoration:none;">
-          <img src="${siteUrl}/email/logicyn-logo-light.png" width="220" height="49" alt="LOGICYN Digital Solutions" style="display:block;border:0;color:${C.white};font-family:${FONT};font-size:20px;font-weight:700;">
+          <img src="${siteUrl}/email/logicyn-logo.png" width="220" height="49" alt="LOGICYN Digital Solutions" style="display:block;border:0;background:${C.white};color:${C.charcoal};font-family:${FONT};font-size:20px;font-weight:700;">
         </a>
       </td></tr>
       <tr><td style="padding:36px 32px 32px;font-family:${FONT};font-size:16px;line-height:1.6;color:${C.charcoal};">
