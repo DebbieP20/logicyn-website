@@ -38,3 +38,15 @@ test("an unknown project shows the 404 page", async ({ page }) => {
   const res = await page.goto("/our-work/not-a-project");
   expect(res?.status()).toBe(404);
 });
+
+test("Café Nogal is shown as a concept, with a link to the live site", async ({ page }) => {
+  await page.goto("/our-work");
+  const card = page.getByRole("link", { name: /Café Nogal/ });
+  await expect(card).toContainText("Concept");
+  await card.click();
+  await expect(page).toHaveURL("/our-work/cafe-nogal");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Café Nogal");
+  await expect(page.getByRole("link", { name: /Visit the live site/ })).toHaveAttribute("href", "https://cafe-nogal.vercel.app");
+  await page.goto("/es/nuestro-trabajo/cafe-nogal");
+  await expect(page.getByText("Concepto")).toBeVisible();
+});

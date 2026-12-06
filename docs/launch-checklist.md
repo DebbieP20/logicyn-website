@@ -34,7 +34,8 @@ Technical background is in [`technical-plan.md`](technical-plan.md).
 ## Optional, later
 
 - [ ] **Email from your domain:** with a domain, set up **Resend** (free up to 3,000 emails a month): verify the domain, then add `RESEND_API_KEY` and `EMAIL_FROM=LOGICYN Website <website@logicyn.com>` in Vercel. Emails then come from your domain, which helps them avoid spam folders. The Gmail settings can then be removed.
-- [ ] **Concept projects** for Our Work (for example a sample restaurant or salon site), labeled "Concept".
+- [x] **Concept project** Café Nogal on Our Work, labeled "Concept".
+- [ ] More concepts (for example a salon or a contractor site).
 - [ ] **Testimonials:** add real ones, with permission, to `src/content/testimonials.ts`. The home page shows them automatically.
 
 ## Keeping it healthy

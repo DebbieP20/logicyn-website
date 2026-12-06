@@ -25,13 +25,13 @@ export function ProjectCard({
       href={localizePath(locale, `/our-work/${project.slug}`)}
       className="group grid overflow-hidden rounded-2xl border border-charcoal/10 bg-white transition hover:border-sage/50 hover:shadow-xl hover:shadow-forest/5 md:grid-cols-[1.2fr_1fr]"
     >
-      <div className="overflow-hidden border-b border-charcoal/10 bg-ivory md:border-r md:border-b-0">
+      <div className="relative overflow-hidden border-b border-charcoal/10 bg-ivory md:border-r md:border-b-0">
         <Image
           src={project.cover.image}
           alt={project.cover.alt}
           sizes="(min-width: 768px) 620px, 100vw"
           placeholder="blur"
-          className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+          className="h-auto w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02] md:absolute md:inset-0 md:h-full"
         />
       </div>
       <div className="flex flex-col justify-center p-6 sm:p-8">
