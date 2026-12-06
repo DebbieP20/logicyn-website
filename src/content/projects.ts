@@ -1,4 +1,11 @@
 import type { StaticImageData } from "next/image";
+import cnMenu from "@/assets/work/cafe-nogal/menu.webp";
+import cnPhoneEs from "@/assets/work/cafe-nogal/phone-es.webp";
+import cnPhoneHome from "@/assets/work/cafe-nogal/phone-home.webp";
+import cnPhoneMenu from "@/assets/work/cafe-nogal/phone-menu.webp";
+import cnPhoneVisit from "@/assets/work/cafe-nogal/phone-visit.webp";
+import cnVisit from "@/assets/work/cafe-nogal/visit.webp";
+import cnWebsite from "@/assets/work/cafe-nogal/website.webp";
 import tvPhoneAvailability from "@/assets/work/teamvory/phone-availability.webp";
 import tvPhoneSchedule from "@/assets/work/teamvory/phone-schedule.webp";
 import tvPhoneShifts from "@/assets/work/teamvory/phone-shifts.webp";
@@ -48,6 +55,79 @@ export type Project = Omit<ProjectEntry, "text" | "cover" | "screens" | "phones"
   };
 
 const entries: ProjectEntry[] = [
+  {
+    slug: "cafe-nogal",
+    name: "Café Nogal",
+    kind: "concept",
+    text: {
+      en: {
+        category: "Café website",
+        summary:
+          "A warm, bilingual website for a neighborhood café: the menu with prices, hours and location, and one tap to call and order for pickup.",
+        challenge:
+          "Many coffee shops have websites that aren't customer-friendly: hard to read on a phone, with the menu hidden in a PDF or missing altogether. Customers can't quickly find what they're looking for.",
+        solution:
+          "A website made for customers: easy to read on any phone, with the menu one tap away and a warm, inviting look that presents the café at its best. Hours, location and ordering are always easy to find, in English and Spanish.",
+        features: [
+          "Menu with prices, easy to read on a phone",
+          "One tap to call and order for pickup",
+          "English and Spanish",
+          "Hours and location at a glance",
+          "Photos that show the food",
+          "Fast and accessible",
+        ],
+      },
+      es: {
+        category: "Sitio web para café",
+        summary:
+          "Un sitio web cálido y bilingüe para un café de barrio: el menú con precios, el horario y la ubicación, y un toque para llamar y pedir para llevar.",
+        challenge:
+          "Muchas cafeterías tienen sitios web poco pensados para sus clientes: difíciles de leer en el celular, con el menú escondido en un PDF o sin menú. Los clientes no encuentran rápido lo que buscan.",
+        solution:
+          "Un sitio web pensado para los clientes: fácil de leer en cualquier celular, con el menú a un toque y una presentación cálida y atractiva que muestra lo mejor del café. El horario, la ubicación y los pedidos siempre están a la mano, en inglés y español.",
+        features: [
+          "Menú con precios, fácil de leer en el celular",
+          "Un toque para llamar y pedir para llevar",
+          "Inglés y español",
+          "Horario y ubicación de un vistazo",
+          "Fotos que muestran la comida",
+          "Rápido y accesible",
+        ],
+      },
+    },
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Playwright"],
+    cover: {
+      image: cnWebsite,
+      alt: {
+        en: "Café Nogal's website: a latte being poured behind the headline “Good coffee. Homemade food. Every morning.”",
+        es: "El sitio de Café Nogal: un latte siendo servido detrás del titular “Good coffee. Homemade food. Every morning.”",
+      },
+    },
+    screens: [
+      {
+        image: cnMenu,
+        alt: {
+          en: "The menu: coffee, breakfast, lunch and pastries with prices.",
+          es: "El menú: café, desayuno, almuerzo y pan dulce con precios.",
+        },
+      },
+      {
+        image: cnVisit,
+        alt: {
+          en: "Hours, address and a button to call and order for pickup.",
+          es: "Horario, dirección y un botón para llamar y pedir para llevar.",
+        },
+      },
+    ],
+    phones: [
+      { image: cnPhoneHome, alt: { en: "The home page on a phone.", es: "La página de inicio en un celular." } },
+      { image: cnPhoneMenu, alt: { en: "The menu on a phone.", es: "El menú en un celular." } },
+      { image: cnPhoneEs, alt: { en: "The Spanish version.", es: "La versión en español." } },
+      { image: cnPhoneVisit, alt: { en: "Hours and ordering on a phone.", es: "Horario y pedidos en un celular." } },
+    ],
+    liveUrl: "https://cafe-nogal.vercel.app",
+    featured: false,
+  },
   {
     slug: "teamvory",
     name: "TeamVory",
