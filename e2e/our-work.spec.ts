@@ -50,3 +50,14 @@ test("Café Nogal is shown as a concept, with a link to the live site", async ({
   await page.goto("/es/nuestro-trabajo/cafe-nogal");
   await expect(page.getByText("Concepto")).toBeVisible();
 });
+
+test("Lirio Hair Studio is shown as a concept, with a link to the live site", async ({ page }) => {
+  await page.goto("/our-work");
+  const card = page.getByRole("link", { name: /Lirio Hair Studio/ });
+  await expect(card).toContainText("Concept");
+  await card.click();
+  await expect(page).toHaveURL("/our-work/lirio-hair-studio");
+  await expect(page.getByRole("link", { name: /Visit the live site/ })).toHaveAttribute("href", "https://lirio-hair-studio.vercel.app");
+  await page.goto("/es/nuestro-trabajo/lirio-hair-studio");
+  await expect(page.getByRole("heading", { name: "El reto" })).toBeVisible();
+});

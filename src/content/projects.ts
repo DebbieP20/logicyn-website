@@ -13,6 +13,13 @@ import tvPhoneWebsite from "@/assets/work/teamvory/phone-website.webp";
 import tvReports from "@/assets/work/teamvory/reports.webp";
 import tvSchedule from "@/assets/work/teamvory/schedule.webp";
 import tvWebsite from "@/assets/work/teamvory/website.webp";
+import lhBooking from "@/assets/work/lirio/booking.webp";
+import lhPhoneBooked from "@/assets/work/lirio/phone-booked.webp";
+import lhPhoneEs from "@/assets/work/lirio/phone-es.webp";
+import lhPhoneHome from "@/assets/work/lirio/phone-home.webp";
+import lhPhoneServices from "@/assets/work/lirio/phone-services.webp";
+import lhServices from "@/assets/work/lirio/services.webp";
+import lhWebsite from "@/assets/work/lirio/website.webp";
 import type { Locale } from "@/i18n/config";
 
 type Shot = { image: StaticImageData; alt: Record<Locale, string> };
@@ -126,6 +133,76 @@ const entries: ProjectEntry[] = [
       { image: cnPhoneVisit, alt: { en: "Hours and ordering on a phone.", es: "Horario y pedidos en un celular." } },
     ],
     liveUrl: "https://cafe-nogal.vercel.app",
+    featured: false,
+  },
+  {
+    slug: "lirio-hair-studio",
+    name: "Lirio Hair Studio",
+    kind: "concept",
+    text: {
+      en: {
+        category: "Salon website",
+        summary:
+          "An elegant, bilingual website for a hair salon: services with prices, the salon's work, and booking an appointment in a few taps.",
+        challenge:
+          "Many salons make booking harder than it should be: no prices online, a website that's hard to use on a phone, and appointments only by phone during busy hours.",
+        solution:
+          "A website made for clients: clear services with prices and times, an elegant look that matches the salon, and simple online booking in a few taps, in English and Spanish. Clients can also call or text in one tap.",
+        features: [
+          "Services with prices and times",
+          "Online booking in a few taps (demo)",
+          "Call or text in one tap",
+          "English and Spanish",
+          "A gallery of the salon's work",
+          "Fast and accessible",
+        ],
+      },
+      es: {
+        category: "Sitio web para salón",
+        summary:
+          "Un sitio web elegante y bilingüe para un salón de belleza: servicios con precios, el trabajo del salón y reservar una cita en pocos toques.",
+        challenge:
+          "Muchos salones hacen que reservar sea más difícil de lo necesario: sin precios en línea, un sitio web difícil de usar en el celular y citas solo por teléfono en horas ocupadas.",
+        solution:
+          "Un sitio web pensado para los clientes: servicios claros con precios y tiempos, un estilo elegante que va con el salón y reservas en línea sencillas en pocos toques, en inglés y español. También pueden llamar o escribir con un toque.",
+        features: [
+          "Servicios con precios y tiempos",
+          "Reservas en línea en pocos toques (demo)",
+          "Llamar o escribir con un toque",
+          "Inglés y español",
+          "Galería del trabajo del salón",
+          "Rápido y accesible",
+        ],
+      },
+    },
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Playwright"],
+    cover: {
+      image: lhWebsite,
+      alt: {
+        en: "Lirio Hair Studio's website: the headline “Hair that feels like you.” next to a bright salon.",
+        es: "El sitio de Lirio Hair Studio: el titular “Hair that feels like you.” junto a un salón luminoso.",
+      },
+    },
+    screens: [
+      {
+        image: lhServices,
+        alt: { en: "Services and prices: cuts, color, styling and care.", es: "Servicios y precios: cortes, color, peinado y cuidado." },
+      },
+      {
+        image: lhBooking,
+        alt: {
+          en: "The booking demo: choose a service, a day and a time.",
+          es: "La demo de reservas: elige un servicio, un día y una hora.",
+        },
+      },
+    ],
+    phones: [
+      { image: lhPhoneHome, alt: { en: "The home page on a phone.", es: "La página de inicio en un celular." } },
+      { image: lhPhoneServices, alt: { en: "Services and prices on a phone.", es: "Servicios y precios en un celular." } },
+      { image: lhPhoneBooked, alt: { en: "The booking step on a phone.", es: "El paso de reserva en un celular." } },
+      { image: lhPhoneEs, alt: { en: "The Spanish version.", es: "La versión en español." } },
+    ],
+    liveUrl: "https://lirio-hair-studio.vercel.app",
     featured: false,
   },
   {

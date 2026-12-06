@@ -10,7 +10,7 @@ export const serviceSlugs = [
   "maintenance-support",
 ] as const;
 
-export const projectSlugs: readonly string[] = ["cafe-nogal", "teamvory"];
+export const projectSlugs: readonly string[] = ["cafe-nogal", "lirio-hair-studio", "teamvory"];
 
 /** Top-level pages (canonical, English). Anything else is "not found". */
 export const pagePaths = ["", "services", "our-work", "about", "contact", "privacy", "terms"] as const;
