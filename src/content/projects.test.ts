@@ -19,8 +19,9 @@ describe("projects content", () => {
     }
   });
 
-  it("labels Café Nogal as a concept", () => {
+  it("labels the concept sites as concepts", () => {
     expect(getProject("en", "cafe-nogal")!.kind).toBe("concept");
+    expect(getProject("en", "lirio-hair-studio")!.kind).toBe("concept");
   });
 
   it("shows TeamVory only as an independent project, and not on the home page", () => {

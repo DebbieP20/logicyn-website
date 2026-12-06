@@ -57,7 +57,9 @@ Custom Web Applications, Business Automation and Integrations, Website Maintenan
 **Portfolio:** the owner's own product TeamVory appears **only on the Our Work page**, labeled
 **Independent project** (never as client work), and nowhere else on the site. Concept sites
 can be added next to it, labeled **Concept**: the first is **Café Nogal** (cafe-nogal.vercel.app,
-its own repo `DebbieP20/cafe-nogal`), a bilingual café site. The home page's "Featured work" stays hidden.
+its own repo `DebbieP20/cafe-nogal`), a bilingual café site, and **Lirio Hair Studio**
+(lirio-hair-studio.vercel.app, repo `DebbieP20/lirio-hair-studio`), a salon site with a demo
+booking form. The home page's "Featured work" stays hidden.
 
 **Languages (decision 10):** all text lives in `src/i18n/dictionaries/en.ts` and `es.ts`
 (same keys, checked by a test); services and projects carry both languages in
@@ -155,7 +157,7 @@ dashboards, maintenance subscriptions.
 | Domain (e.g. `logicyn.com`) | Can wait; the site works on a free Vercel address first. |
 | Hosting plan at launch | Vercel's free plan is for non-commercial use. A business site needs Vercel Pro (about $20 a month) or another host with a free commercial plan (for example Netlify). Decide before launch. |
 | Final service descriptions | Drafted in M3 for you to edit. |
-| Portfolio projects | Café Nogal (Concept) and TeamVory (Independent project). More concepts can follow (salon, contractor…). |
+| Portfolio projects | Café Nogal and Lirio Hair Studio (Concepts), TeamVory (Independent project). Next concept: a home-services contractor. |
 | Spanish text | Drafted with "tú"; to be reviewed by the owner. |
 | Contact details shown: phone, social links, service area | Send them when ready. |
 | Legal name for Privacy and Terms | No registered business yet; add it before launch, and have Privacy and Terms reviewed by someone who knows the rules where the business operates. |
