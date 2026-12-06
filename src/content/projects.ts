@@ -65,9 +65,9 @@ const entries: ProjectEntry[] = [
         summary:
           "A warm, bilingual website for a neighborhood café: the menu with prices, hours and location, and one tap to call and order for pickup.",
         challenge:
-          "Many small cafés have no website, or one that's hard to read on a phone. Customers just want to see the menu, check the hours and order, quickly.",
+          "Many coffee shops have websites that aren't customer-friendly: hard to read on a phone, with the menu hidden in a PDF or missing altogether. Customers can't quickly find what they're looking for.",
         solution:
-          "A one-page site designed for phones, in English and Spanish: big photos, a clear menu with prices, hours and address, and an order button that calls the café. Its own warm look, made for the café's brand.",
+          "A website made for customers: easy to read on any phone, with the menu one tap away and a warm, inviting look that presents the café at its best. Hours, location and ordering are always easy to find, in English and Spanish.",
         features: [
           "Menu with prices, easy to read on a phone",
           "One tap to call and order for pickup",
@@ -82,9 +82,9 @@ const entries: ProjectEntry[] = [
         summary:
           "Un sitio web cálido y bilingüe para un café de barrio: el menú con precios, el horario y la ubicación, y un toque para llamar y pedir para llevar.",
         challenge:
-          "Muchos cafés pequeños no tienen sitio web, o tienen uno difícil de leer en el celular. Los clientes solo quieren ver el menú, revisar el horario y pedir, rápido.",
+          "Muchas cafeterías tienen sitios web poco pensados para sus clientes: difíciles de leer en el celular, con el menú escondido en un PDF o sin menú. Los clientes no encuentran rápido lo que buscan.",
         solution:
-          "Un sitio de una sola página pensado para el celular, en inglés y español: fotos grandes, un menú claro con precios, horario y dirección, y un botón para pedir que llama al café. Con un estilo cálido propio, hecho para la marca del café.",
+          "Un sitio web pensado para los clientes: fácil de leer en cualquier celular, con el menú a un toque y una presentación cálida y atractiva que muestra lo mejor del café. El horario, la ubicación y los pedidos siempre están a la mano, en inglés y español.",
         features: [
           "Menú con precios, fácil de leer en el celular",
           "Un toque para llamar y pedir para llevar",
